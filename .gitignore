@@ -1,0 +1,21 @@
+_local/
+_refs/
+_screens/
+MEDIA_SOURCES.json
+PRODUCT.md
+DESIGN.md
+QA.md
+MISSING.md
+CLAUDE_HANDOFF.md
+DELIVERY_CHECKS.json
+_liquid/
+# Local credentials and private keys
+.env
+.env.*
+!.env.example
+secret/
+secrets/
+*.pem
+*.key
+*token*.txt
+credentials*.json

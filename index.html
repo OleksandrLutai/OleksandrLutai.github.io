@@ -1,6 +1,80 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Oleksandr Lutai — AI video & motion</title>
-<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:15vh auto;padding:0 24px;line-height:1.6;color:#111}a{color:#0b57d0}</style></head>
-<body><h1>Oleksandr Lutai</h1><p>AI video production, motion design and 3D for brands and agencies. Gdynia, Poland.</p>
-<p>Portfolio coming soon.</p>
-<p><a href="privacy.html">Privacy policy</a></p></body></html>
+<!doctype html>
+<html lang="pl" data-discipline="ai">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="Design Motion Video — wideo AI, motion design i 3D dla marek i agencji. Studio Oleksandra Lutaia, Gdynia.">
+  <title>Design Motion Video — AI, motion & 3D</title>
+  <link rel="icon" href="assets/dmv-pen.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/space-grotesk-bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css?v=pen1">
+  <link rel="stylesheet" href="pen.css?v=pen1">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+  <script defer src="app.js?v=dragons2"></script>
+  <script type="module" src="pen.js?v=pen1"></script>
+  <script type="module" src="scene.js?v=blue-attraction-2"></script>
+</head>
+<body>
+<div id="pen-cursor" aria-hidden="true"><svg viewBox="-4 -4 36 36"><path d="M0 0 9 27 27 9Z M0 0 14 14"/><circle cx="15" cy="15" r="3"/></svg></div>
+<a class="skip-link" href="#work" data-i18n="skip">Przejdź do realizacji</a>
+<header class="header">
+  <a class="brand" href="#top" aria-label="Design Motion Video — start"><img src="assets/dmv-pen.svg" width="24" height="52" alt=""><span>Design<br>Motion<br>Video</span></a>
+  <nav aria-label="Główna nawigacja"><a href="#work" data-i18n="work">Realizacje</a><a href="#about" data-i18n="about">O mnie</a></nav>
+  <div class="header-actions"><button id="motion-toggle" class="icon-button" aria-label="Wstrzymaj animację" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button><div class="languages" aria-label="Język"><button data-lang="pl" aria-pressed="true">PL</button><span>/</span><button data-lang="en" aria-pressed="false">EN</button></div><a class="header-contact" href="#contact" data-i18n="contact">Porozmawiajmy</a></div>
+</header>
+<main>
+<svg id="journey-lines" aria-hidden="true" preserveAspectRatio="none"></svg>
+  <section class="intro" id="top" aria-label="Design Motion Video">
+    <div class="stage">
+      <div class="film-reveal" id="scentouch" data-discipline-region="ai" data-discipline="ai">
+        <img class="film-atmosphere" src="assets/scentouch.jpg" alt="" aria-hidden="true">
+        <video id="scentouch-video" poster="assets/scentouch.jpg" muted loop playsinline preload="metadata" aria-label="Scentouch — Rosa Nostra, film 20 sekund"><source src="assets/scentouch.mp4" type="video/mp4"></video>
+        <div class="film-shade"></div>
+        <div class="film-label"><span class="film-client">Scentouch</span><span class="discipline-tag" data-discipline-tag="ai">AI-produkcja</span><h2>Rosa<br>Nostra.</h2><p data-i18n="scentouchType">Film produktowy / AI & motion</p></div>
+        <div class="film-actions"><button class="round-button play-film" data-video="scentouch" aria-label="Odtwórz film Scentouch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7z"/></svg></button><span data-i18n="watchFilm">Zobacz film</span><button id="sound-toggle" class="text-button" aria-pressed="false" data-i18n="soundOff">Dźwięk wyłączony</button></div>
+      </div>
+      <div class="hero-copy">
+        <h1 class="hero-words"><span class="word word-design">DESIGN</span><span class="word word-motion">MOTION</span><span class="word word-video">VIDEO</span></h1>
+        <div class="hero-bottom"><p data-i18n="offer">Wideo AI i motion dla marek i agencji — szybko.</p><a class="contact-button" href="#contact"><span data-i18n="contact">Porozmawiajmy</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <a class="scroll-hint" href="#work"><span data-i18n="scroll">Przewiń. Zobacz, co robię.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M6 14l6 6 6-6"/></svg></a>
+      </div>
+      <canvas id="scene" aria-hidden="true"></canvas>
+      <div class="scene-fallback" aria-hidden="true"><div class="fallback-ring"></div><div class="fallback-pill"></div><div class="fallback-orb"></div></div>
+      <svg id="pen-curves" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-label="Krzywe Béziera">
+<defs><linearGradient id="pen-gradient" x1="0" y1="0" x2="1" y2="1"><stop id="pen-live-stop" stop-color="#b198ff"/><stop offset=".5" stop-color="#58dece"/><stop offset="1" stop-color="#ff89cf"/></linearGradient></defs>
+<path id="hero-bezier" class="bezier-main"/><path id="hero-bezier-two" class="bezier-secondary"/>
+<line class="tangent-line" x1="55" y1="610" x2="220" y2="40"/><line id="pen-arm" class="tangent-line" x1="945" y1="250" x2="700" y2="910"/>
+<rect class="anchor-point" x="50" y="605" width="10" height="10"/><rect class="anchor-point" x="940" y="245" width="10" height="10"/>
+<circle class="control-point" cx="220" cy="40" r="5"/><circle id="pen-handle-visible" class="control-point" cx="700" cy="910" r="7"/>
+<circle id="pen-handle" cx="700" cy="910" r="28" fill="transparent" tabindex="0" role="slider" aria-label="Uchwyt krzywej Béziera. Przeciągnij lub użyj strzałek; Home resetuje." aria-valuemin="0" aria-valuemax="1000" aria-valuenow="700"/>
+</svg>
+    </div>
+  </section>
+  <section class="work-section section-pad" id="work">
+    <div class="section-heading"><h2 data-i18n="selected">Wybrane<br>realizacje.</h2><p data-i18n="workIntro">Od pierwszego pomysłu do ostatniego kadru. AI, motion i 3D w służbie historii.</p></div>
+    <div class="work-grid">
+      <article class="case case-stop" data-discipline="ai" data-discipline-region="ai"><button class="case-media play-film" data-video="stopscroll" aria-label="Odtwórz Stop Scroll"><img src="assets/stopscroll.jpg?v=dmv1" alt="Kadr z filmu Stop Scroll" loading="lazy"><span class="case-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7z"/></svg></span><span class="duration">00:15</span></button><div class="case-caption"><h3>Stop Scroll</h3><span class="discipline-tag" data-discipline-tag="ai">AI-produkcja</span><span data-i18n="stopType">Krótka forma. Mocny początek.</span></div></article>
+      <article class="case case-dragons" data-discipline="ai" data-discipline-region="ai"><button class="case-media play-film" data-video="dragons" aria-label="Odtwórz Dragons Drama"><img src="assets/dragons.jpg?v=dmv1" alt="Kadr z miniserialu Dragons Drama" loading="lazy"><span class="case-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7z"/></svg></span><span class="duration">01:28</span></button><div class="case-caption"><h3>Dragons Drama</h3><span class="discipline-tag" data-discipline-tag="ai">AI-produkcja</span><span data-i18n="dragonsType">AI-produkcja miniserialu / ATM</span></div></article>
+      <article class="case case-genora" data-discipline="ai" data-discipline-region="ai"><button class="case-media play-film" data-video="genora" aria-label="Odtwórz fragment Genora"><img src="assets/genora.jpg" alt="Kadr z animacji Genora" loading="lazy"><span class="case-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7z"/></svg></span><span class="duration" data-i18n="excerpt15">Fragment 00:15</span></button><div class="case-caption"><h3>Genora</h3><span class="discipline-tag" data-discipline-tag="ai">AI-produkcja</span><span data-i18n="genoraType">AI-animation / test dla MobiWays</span></div></article>
+    </div>
+  </section>
+  <section class="experience-section section-pad" aria-labelledby="experience-title">
+    <div class="section-heading"><h2 id="experience-title" data-i18n="experience">Za obrazem<br>stoi doświadczenie.</h2><p data-i18n="experienceIntro">Duża scena, symulacje i dłuższe historie. Różne skale. Ta sama dbałość o detal.</p></div>
+    <article class="wide-case" id="disney" data-discipline="edit" data-discipline-region="edit"><a class="wide-media" href="https://www.youtube.com/watch?v=fa4r32KTm4I" target="_blank" rel="noopener noreferrer" aria-label="YouTube: disney"><img src="assets/disney.jpg" alt="Disney 100 — projekcje i fontanny w Warszawie" loading="lazy"><span class="case-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7z"/></svg></span></a><div class="wide-caption"><h3>Disney 100<br><span>Warszawa</span><span class="discipline-tag" data-discipline-tag="edit">Montaż / show</span></h3><p data-i18n="disneyRole">Główny montażysta widowiska 40+ min. Choreografia fontann, montaż dźwięku i lektor.</p><span class="excerpt-label">YouTube</span></div></article>
+    <article class="wide-case slurp-case" id="slurp" data-discipline="three" data-discipline-region="three"><a class="wide-media" href="https://www.youtube.com/watch?v=6Etg4ptsgB4" target="_blank" rel="noopener noreferrer" aria-label="YouTube: slurp"><img src="assets/slurp.jpg" alt="Slurp Juice — turkusowa fala w trailerze Fortnite" loading="lazy"><span class="case-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7z"/></svg></span></a><div class="wide-caption"><h3>Slurp Juice<br><span>× Fortnite</span><span class="discipline-tag" data-discipline-tag="three">Houdini / 3D</span></h3><p data-i18n="slurpRole">Symulacje płynów w Houdini. Projekt z amerykańskimi twórcami i światem Fortnite.</p><span class="excerpt-label">YouTube</span></div></article>
+    <div class="upcoming" data-discipline="three" data-discipline-region="three"><div class="upcoming-sculpt" aria-hidden="true"></div><h3 data-i18n="newProject">Nowy projekt<br>Houdini / 3D</h3><span class="discipline-tag" data-discipline-tag="three">Houdini / 3D</span><span data-i18n="inProgress">w przygotowaniu</span></div>
+  </section>
+  <section class="about-section section-pad" id="about" data-discipline="motion" data-discipline-region="motion">
+    <h2 data-i18n="aboutTitle">Za studiem<br>stoi człowiek.</h2>
+    <div class="about-body"><span class="discipline-tag" data-discipline-tag="motion">Motion / AE</span><p class="founder">Oleksandr Lutai<span data-i18n="founder">Założyciel / Gdynia, Polska</span></p><p class="about-lead" data-i18n="bio">Ponad 10 lat w motion designie. Łączę reżyserię, 3D i Houdini z produkcją AI — dobierając narzędzia do pomysłu, nie odwrotnie.</p><p data-i18n="process">Zaczynam od kierunku i krótkiego preview pod Twój projekt. Potem rozwijam obraz, rytm i dźwięk w gotowy film.</p><div class="capabilities"><p><strong data-i18n="brandsTitle">Dla marek</strong><span data-i18n="brandsBody">Filmy produktowe, reklamy i krótkie formy.</span></p><p><strong data-i18n="agenciesTitle">Dla agencji</strong><span data-i18n="agenciesBody">Partner produkcyjny do Twojego zespołu.</span></p><p><strong data-i18n="pipelinesTitle">AI dla zespołów</strong><span data-i18n="pipelinesBody">Dobór narzędzi i wdrożenie workflow.</span></p></div></div>
+  </section>
+  <section class="contact-section section-pad" id="contact"><p data-i18n="contactPrompt">Masz pomysł albo brief?</p><h2 class="contact-title" data-i18n="makeFilm">Zróbmy<br>dobry film.</h2><div class="contact-options"><a class="contact-option whatsapp-link" href="https://wa.me/48720754887" target="_blank" rel="noopener noreferrer">WhatsApp</a><div><a class="contact-option" href="https://t.me/aacho55" target="_blank" rel="noopener noreferrer">Telegram</a><span class="telegram-note" data-i18n="telegramNote">Napisz wiadomość po otwarciu Telegrama.</span></div></div></section>
+</main>
+<footer><span>© <span id="year">2026</span> Design Motion Video</span><span>Oleksandr Lutai Design Motion Video</span><a href="privacy.html" data-i18n="privacy">Polityka prywatności</a><a href="#top" data-i18n="backTop">Wróć na górę</a></footer>
+<dialog id="film-dialog" aria-labelledby="dialog-title"><div class="dialog-bar"><h2 id="dialog-title">Scentouch</h2><button id="close-dialog" class="icon-button" aria-label="Zamknij film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><video id="dialog-video" controls playsinline preload="none"></video><p id="dialog-note"></p></dialog>
+<noscript><div class="noscript-note">Animacje wymagają JavaScript. Realizacje są dostępne poniżej. <a href="assets/scentouch.mp4">Scentouch — film</a></div></noscript>
+</body>
+</html>
+
+
