@@ -19,3 +19,5 @@ secrets/
 *.key
 *token*.txt
 credentials*.json
+
+LED_NOTES.md

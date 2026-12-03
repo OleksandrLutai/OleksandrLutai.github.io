@@ -3,6 +3,7 @@
   const params=new URLSearchParams(location.search);
   root.dataset.discipline='ai';
   const dict={
+    ledNav:['LED & scenografia','LED & stage content'],ledTeaser:['Tworzysz wydarzenie? LED & scenografia','Planning an event? LED & stage content'],
     skip:['Przejdź do realizacji','Skip to work'],work:['Realizacje','Work'],about:['O mnie','About'],contact:['Porozmawiajmy','Let’s talk'],
     offer:['Wideo AI i motion dla marek i agencji — szybko.','AI video & motion for brands and agencies — fast.'],scroll:['Przewiń. Zobacz, co robię.','Scroll. See what I make.'],
     scentouchType:['Film produktowy / AI & motion','Product film / AI & motion'],watchFilm:['Zobacz film','Watch film'],soundOff:['Dźwięk wyłączony','Sound off'],soundOn:['Dźwięk włączony','Sound on'],
@@ -30,6 +31,7 @@
     document.getElementById('close-dialog').setAttribute('aria-label',lang==='pl'?'Zamknij film':'Close film');
     document.querySelectorAll('.play-film').forEach(el=>el.setAttribute('aria-label',(lang==='pl'?'Odtwórz: ':'Play: ')+titles[el.dataset.video]));
     document.querySelectorAll('.whatsapp-link').forEach(el=>el.href='https://wa.me/48720754887?text='+encodeURIComponent(lang==='pl'?'Dzień dobry! Potrzebuję filmu / animacji — chcę porozmawiać o projekcie.':"Hi! I need a video / animation — let's talk about a project."));
+    document.querySelectorAll('[data-led-link]').forEach(el=>el.href='led.html?lang='+lang);
     updateMotionLabel();updateSound();
     const url=new URL(location);url.searchParams.set('lang',lang);history.replaceState(null,'',url);
     window.dispatchEvent(new CustomEvent('site-language',{detail:lang}));

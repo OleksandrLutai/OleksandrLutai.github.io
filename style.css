@@ -17,3 +17,9 @@ html[data-accent=orange]{--accent:#ff8b58;--accent-deep:#df5729}
 
 
 .contact-title{font-size:clamp(54px,9vw,140px);line-height:.95;letter-spacing:-.04em}.contact-options{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:45px}.contact-option{display:flex;align-items:center;justify-content:center;min-height:84px;border:2px solid currentColor;border-radius:8px;font-size:clamp(22px,3vw,40px);font-weight:700;transition:background .2s,color .2s}.contact-option:hover,.contact-option:focus-visible{background:var(--ground);color:var(--accent)}.telegram-note{display:block;font-size:14px;margin-top:10px}@media(max-width:760px){.contact-options{grid-template-columns:1fr;margin-top:30px}.contact-option{min-height:70px}.contact-title{font-size:clamp(48px,12vw,70px)}}
+
+/* LED section entry */
+.led-teaser{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:30px 5vw;background:var(--surface);border-bottom:1px solid var(--line);font-size:clamp(18px,2.1vw,30px)}.led-teaser svg{width:32px;height:32px}.led-teaser:hover{color:var(--accent)}@media(max-width:760px){.led-teaser{padding:24px 22px;font-size:20px}}
+
+/* Approved project covers: keep complete artwork and brand marks visible. */
+.case-media,.wide-media,.slurp-case .wide-media{aspect-ratio:1672/941}.case-media img,.wide-media img{object-fit:contain}
